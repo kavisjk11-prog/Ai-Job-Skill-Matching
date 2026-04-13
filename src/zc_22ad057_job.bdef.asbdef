@@ -1,0 +1,9 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_22AD057_JOB alias JobPortal
+{
+  use create;
+  use update;
+  use delete;
+}

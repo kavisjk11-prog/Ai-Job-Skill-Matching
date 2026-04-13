@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Def for Job Portal 22AD057'
+define service ZSD_22AD057_JOB {
+  expose ZC_22AD057_JOB as JobPortal;
+}

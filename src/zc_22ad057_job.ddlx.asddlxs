@@ -1,0 +1,67 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Job Posting',
+    typeNamePlural: 'Job Postings',
+    title: { type: #STANDARD, value: 'Title' }
+  }
+}
+annotate view ZC_22AD057_JOB with
+{
+  /* Setup the Object Page Facet (The detail screen) */
+  @UI.facet: [ { id:              'JobDetails',
+                 purpose:         #STANDARD,
+                 type:            #IDENTIFICATION_REFERENCE,
+                 label:           'Job Details',
+                 position:        10 } ]
+
+  /* Hide the generated UUID from the user interface completely */
+  @UI.hidden: true
+  JobReqId;
+
+  /* Title: Show in list, show in details, allow filtering */
+  @EndUserText.label: 'Job Title'
+  @UI.lineItem:       [ { position: 10 } ]
+  @UI.identification: [ { position: 10 } ]
+  @UI.selectionField: [ { position: 10 } ]
+  Title;
+
+  /* Department: Show in list, show in details, allow filtering */
+  @EndUserText.label: 'Department'
+  @UI.lineItem:       [ { position: 20 } ]
+  @UI.identification: [ { position: 20 } ]
+  @UI.selectionField: [ { position: 20 } ]
+  Department;
+
+  /* Location: Show in list, show in details, allow filtering */
+  @EndUserText.label: 'Job Location'
+  @UI.lineItem:       [ { position: 30 } ]
+  @UI.identification: [ { position: 30 } ]
+  @UI.selectionField: [ { position: 30 } ]
+  Location;
+
+  /* AI Match Score: Show in list and details, but filtering isn't needed here */
+  @EndUserText.label: 'AI Match Score'
+  @UI.lineItem:       [ { position: 40 } ]
+  @UI.identification: [ { position: 40 } ]
+  AiMatchScore;
+
+  /* Status: Show in list and details */
+  @EndUserText.label: 'Posting Status'
+  @UI.lineItem:       [ { position: 50 } ]
+  @UI.identification: [ { position: 50 } ]
+  Status;
+
+  /* Hide the administrative fields from the main UI views */
+  @UI.hidden: true
+  CreatedBy;
+
+  @UI.hidden: true
+  CreatedAt;
+
+  @UI.hidden: true
+  LastChangedBy;
+
+  @UI.hidden: true
+  LastChangedAt;
+}

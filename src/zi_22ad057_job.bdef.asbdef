@@ -1,0 +1,33 @@
+unmanaged implementation in class zbp_i_22ad057_job unique;
+strict ( 2 );
+
+define behavior for ZI_22AD057_JOB alias JobPortal
+lock master
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+
+  /* Keep the ID read-only so the UI doesn't ask the user for it.
+     We will generate this UUID via ABAP code in the behavior class later. */
+  field ( readonly ) JobReqId;
+
+  /* Prevent users from editing administrative fields */
+  field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LastChangedAt;
+
+  /* Map the CDS view fields back to the physical database table fields */
+  mapping for z22ad057_job
+  {
+    JobReqId      = job_req_id;
+    Title         = title;
+    Department    = department;
+    Location      = location;
+    AiMatchScore  = ai_match_score;
+    Status        = status;
+    CreatedBy     = created_by;
+    CreatedAt     = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+  }
+}
